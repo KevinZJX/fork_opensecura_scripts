@@ -58,8 +58,16 @@ gen_script() {
 gen_earlgrey_scripts_for_elfs() {
 for elf_file in ${@}; do
   BASENAME=$(basename ${elf_file} .elf)
-  echo "Generate renode script for ${BASENAME}"
+  echo "Generate earlgrey renode script for ${BASENAME}"
   gen_script earlgrey ${elf_file} gen_${BASENAME} ${EARLGREY_BOOT_ROM}
+done
+}
+
+gen_shodan_scripts_for_elfs() {
+for elf_file in ${@}; do
+  BASENAME=$(basename ${elf_file} .elf)
+  echo "Generate shodan renode script for ${BASENAME}"
+  gen_script shodan ${elf_file} gen_${BASENAME} ${EARLGREY_BOOT_ROM}
 done
 }
 
@@ -67,3 +75,6 @@ gen_platform earlgrey
 EARLGREY_ELFS=$(find ${OT_EARLGREY_OUT} -type f \( -iname "*sim_verilator.elf" ! -iname "*rom*" \))
 gen_earlgrey_scripts_for_elfs ${EARLGREY_ELFS}
 
+gen_platform shodan
+SHODAN_ELFS=$(find ${OT_SHODAN_OUT} -type f \( -iname "*sim_verilator.elf" ! -iname "*rom*" \))
+gen_shodan_scripts_for_elfs ${SHODAN_ELFS}
