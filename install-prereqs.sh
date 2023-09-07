@@ -64,7 +64,6 @@ APT_PACKAGES=(
     librust-libudev-dev
     libsqlite3-dev
     libssl-dev
-    libtinfo-dev
     libtinfo6
     libwww-perl
     libxml2-dev
