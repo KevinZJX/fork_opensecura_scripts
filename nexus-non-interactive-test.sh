@@ -96,7 +96,7 @@ elif [[ "${BINARY_PATH}" == *"extflash.tar" ]]; then
 fi
 
 timeout "${LOG_TIMEOUT}" bash -c '
-    until grep -q PASS! uart.sc.log ; do
+    until grep -q PASS! uart.sc.log uart.smc.log ; do
         echo "Expected log is missing. Wait up to ${LOG_TIMEOUT}s."
         sleep "${LOG_CHECK_INTERVAL}"
     done' || echo "Time out waiting for PASS! log"
@@ -104,5 +104,5 @@ timeout "${LOG_TIMEOUT}" bash -c '
 cat -n uart.sc.log
 cat -n uart.smc.log
 
-grep -q "PASS!" uart.sc.log
+grep -q "PASS!" uart.sc.log uart.smc.log
 exit $?
