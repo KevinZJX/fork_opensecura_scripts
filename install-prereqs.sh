@@ -60,7 +60,7 @@ APT_PACKAGES=(
     libgtk2.0-0
     libpixman-1-dev
     libpython3-dev
-    libpython3.10
+    libpython3.11
     librust-libudev-dev
     libsqlite3-dev
     libssl-dev
