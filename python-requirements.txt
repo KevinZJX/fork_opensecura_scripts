@@ -22,6 +22,9 @@ pyserial
 
 # camkes-deps
 
+# Flatbuffers for TBM trace data
+flatbuffers==23.5.26
+
 hjson
 jsonschema
 lit

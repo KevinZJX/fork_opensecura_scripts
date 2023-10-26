@@ -145,12 +145,6 @@ function try_install_python_packages {
             PIP_INSTALL_ARGS+=("-r" "${REQ_FILE}")
         done
         pip3 install "${PIP_INSTALL_ARGS[@]}"
-        if [[ -d "${ROOTDIR}/sw/flatbuffers/python" ]]; then
-            # Install flatbuffer from local source
-            # Note: Specify a version based on a fixed timestamp so tensorflow
-            # module won't complain about it (>=23.1.21).
-            VERSION=v20230510 pip3 install "${ROOTDIR}/sw/flatbuffers/python"
-        fi
     fi
 }
 
