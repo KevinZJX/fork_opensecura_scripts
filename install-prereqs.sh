@@ -40,7 +40,6 @@ APT_PACKAGES=(
     graphviz
     haskell-stack
     lcov
-    libcanberra-gtk-module
     libclang-dev
     libcunit1-dev
     libc6-dev
