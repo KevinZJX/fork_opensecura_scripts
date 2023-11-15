@@ -36,7 +36,6 @@ APT_PACKAGES=(
     fzf
     gdb
     git
-    gtk-sharp2
     graphviz
     haskell-stack
     lcov
