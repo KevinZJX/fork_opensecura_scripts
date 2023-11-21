@@ -35,7 +35,7 @@ MATCHA_OUT=out/matcha/riscv32imc-unknown-none-elf/debug
 USE_SEL4_EXTENSIONS="true"
 USE_SEL4_SYMBOL_AUTOSWITCHING="false"
 
-export PYTHONPATH=${ROOTDIR}/cache/python-venv/lib/python3.11/site-packages/:${PYTHONPATH}
+export PYTHONPATH=${PYTHON_SHODAN_ENV}/lib/python3.11/site-packages/:${PYTHONPATH}
 export SOURCE_DIR=${ROOTDIR}/cantrip
 export BUILD_DIR=$CANTRIP_OUT
 
