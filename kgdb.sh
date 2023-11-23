@@ -26,7 +26,7 @@ fi
 
 TARGET=riscv32-unknown-elf
 GDB="${ROOTDIR}"/cache/toolchain/bin/${TARGET}-gdb
-PROGRAM=out/shodan_boot_rom/multihart_boot_rom.elf
+PROGRAM=out/matcha/hw/boot_rom.elf
 REMOTE=localhost:3333
 
 CANTRIP_OUT=out/cantrip/${PLATFORM}/debug
@@ -77,7 +77,7 @@ function parseargv {
 function main {
     local -a gdbargs=(
          -ex "set pagination off"
-         -ex "directory sw/tock"
+         -ex "directory sw/tock hw/matcha"
          -ex "file ${PROGRAM}"
          -ex "set confirm off"
          -ex "add-symbol-file ${PROGRAM}"
