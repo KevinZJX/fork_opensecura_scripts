@@ -15,7 +15,7 @@
 # limitations under the License.
 
 # Run a test on the nexus FPGA platform
-set -e
+set -ex
 
 BITSTREAM_PATH="$1"
 BINARY_PATH="$2"
