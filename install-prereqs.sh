@@ -20,7 +20,7 @@ APT_REQUIREMENTS=""
 APT_PACKAGES=(
     asciidoctor
     bazel
-    bazel-5.1.1
+    bazel-6.2.1
     bison
     build-essential
     ccache
