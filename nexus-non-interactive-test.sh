@@ -75,9 +75,9 @@ stty --file="/dev/Nexus-CP210-FPGA-UART-${NEXUS_ID}" 115200
 stty --file="/dev/Nexus-FTDI-${NEXUS_ID}-MCU-UART" 115200
 
 # Starting logging the UARTs
-cat "/dev/Nexus-FTDI-${NEXUS_ID}-FPGA-UART" > uart.sc.log &
+cat "/dev/Nexus-FTDI-${NEXUS_ID}-FPGA-UART" > uart.sc.log 2> uart.sc.err &
 SC_UART_PID=$!
-cat "/dev/Nexus-CP210-FPGA-UART-${NEXUS_ID}" > uart.smc.log &
+cat "/dev/Nexus-CP210-FPGA-UART-${NEXUS_ID}" > uart.smc.log 2> uart.smc.err &
 SMC_UART_PID=$!
 
 # Logging cleanup for when the script exits
@@ -125,7 +125,9 @@ timeout "${LOG_TIMEOUT}" bash -c '
     done' || echo "Time out waiting for PASS! or FAIL! log"
 
 cat -n uart.sc.log
+cat -n uart.sc.err
 cat -n uart.smc.log
+cat -n uart.smc.err
 
 grep -q "PASS!" uart.sc.log uart.smc.log
 exit $?
