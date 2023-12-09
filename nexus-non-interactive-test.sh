@@ -70,8 +70,8 @@ then
     echo "/dev/Nexus-FTDI-${NEXUS_ID}-MCU-UART appears to be busy"
 fi
 
-stty --file="/dev/Nexus-FTDI-${NEXUS_ID}-FPGA-UART" 115200
-stty --file="/dev/Nexus-CP210-FPGA-UART-${NEXUS_ID}" 115200
+stty --file="/dev/Nexus-FTDI-${NEXUS_ID}-FPGA-UART" sane 115200
+stty --file="/dev/Nexus-CP210-FPGA-UART-${NEXUS_ID}" sane 115200
 stty --file="/dev/Nexus-FTDI-${NEXUS_ID}-MCU-UART" 115200
 
 # Starting logging the UARTs
