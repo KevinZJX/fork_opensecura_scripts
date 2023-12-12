@@ -108,9 +108,9 @@ function promote-tarball {
     local promote_date="$1"; shift
 
     echo "Removing old latest toolchain..."
-    try gsutil rm \
+    gsutil rm \
         "${PUBLIC_ARTIFACTS_PATH}/rust_toolchain_latest.tar.xz"
-    try gsutil rm \
+    gsutil rm \
         "${PUBLIC_ARTIFACTS_PATH}/rust_toolchain_latest.tar.xz.sha256sum"
 
     echo "Promoting tarball rust_toolchain_${promote_date}.tar.xz to rust_toolchain_latest.tar.xz"
