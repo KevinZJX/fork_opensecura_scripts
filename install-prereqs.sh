@@ -43,7 +43,7 @@ APT_PACKAGES=(
     libcunit1-dev
     libc6-dev
     libtool
-    llvm-13-tools
+    llvm-16-tools
     gcc
     g++
     gcc-11
