@@ -32,8 +32,10 @@ mako
 matplotlib
 netifaces
 pandas
+pexpect-serial
 psutil
 pyfzf
+pyserial
 pyyaml
 requests
 robotframework==6.0.2
