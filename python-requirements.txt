@@ -43,6 +43,6 @@ scipy
 sel4-deps
 setuptools
 # TODO(lundong): not pin nightly after TOSA features are in release ver.
-tf-nightly==2.16.0.dev20231211
+tf-nightly==2.16.0.dev20240129
 wget
 yapf
