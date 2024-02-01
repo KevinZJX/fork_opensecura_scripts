@@ -112,7 +112,7 @@ if [[ "${BINARY_PATH}" == *".bin" ]]; then
         --usb-serial "Nexus-FTDI-${NEXUS_ID}" \
         bootstrap "${BINARY_PATH}"
 elif [[ "${BINARY_PATH}" == *"extflash.tar" ]]; then
-    export NEXUS_BOARD="${NEXUS_ID}"
+    export NEXUS_ID
     export OT_TOOL="${OT_TOOL_PATH}"
     export NEXUS_JSON="${NEXUS_JSON_PATH}"
     "${NEXUS_FLASH_PATH}" "${BINARY_PATH}"
