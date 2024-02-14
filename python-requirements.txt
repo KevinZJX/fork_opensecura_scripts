@@ -36,7 +36,7 @@ pexpect-serial
 psutil
 pyfzf
 pyserial
-pyyaml==6.0.1
+pyyaml
 requests
 robotframework==6.0.2
 scipy
