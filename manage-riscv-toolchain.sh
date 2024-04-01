@@ -59,6 +59,8 @@ function generate-tarball-name {
       echo "toolchain_${datestamp}.tar.gz"
     elif [[ ${toolchain} == "toolchain_iree_rv32imf" ]]; then
       echo "toolchain_iree_rv32_${datestamp}.tar.gz"
+    elif [[ ${toolchain} == "toolchain_kelvin" ]]; then
+      echo "toolchain_kelvin_${datestamp}.tar.gz"
     else
       die "Unsupported toolchain ${toolchain}"
     fi
@@ -122,6 +124,8 @@ function promote-tarball {
     echo "Removing old latest toolchain..."
     if [[ ${promote_tarball} == "toolchain_iree_rv32"* ]]; then
         tarball_name="toolchain_iree_rv32"
+    elif [[ ${promote_tarball} == "toolchain_kelvin"* ]]; then
+        tarball_name="toolchain_kelvin"
     elif [[ ${promote_tarball} == "toolchain"* ]]; then
         tarball_name="toolchain"
     fi
