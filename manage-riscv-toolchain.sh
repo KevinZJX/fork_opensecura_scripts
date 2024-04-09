@@ -32,7 +32,7 @@ function show-usage {
     cat >/dev/stderr <<EOF
 Usage: manage-riscv-toolchain.sh [-c <toolchain>|-l|-u <tarball>|-p <tarball>]
 
-Create, uploads, and promotes RISC-V GGC/LLVM toolchain tarballs from toolchain installs
+Create, uploads, and promotes RISC-V GGC/LLVM/CHERIOT toolchain tarballs from toolchain installs
 on local disk in cache/.
 
 Options:
@@ -52,18 +52,42 @@ EOF
     exit 1
 }
 
-function generate-tarball-name {
-    local toolchain=$1
-    local datestamp=$(date +%Y-%m-%d)
+function check-toolchain {
+    local toolchain="$1"
     if [[ ${toolchain} == "toolchain" ]]; then
-      echo "toolchain_${datestamp}.tar.gz"
+      true
     elif [[ ${toolchain} == "toolchain_iree_rv32imf" ]]; then
-      echo "toolchain_iree_rv32_${datestamp}.tar.gz"
+      true
     elif [[ ${toolchain} == "toolchain_kelvin" ]]; then
-      echo "toolchain_kelvin_${datestamp}.tar.gz"
+      true
+    elif [[ ${toolchain} == "toolchain_cheriot" ]]; then
+      true
     else
       die "Unsupported toolchain ${toolchain}"
     fi
+}
+
+function get-promoted-tarball {
+    local tarball=$1
+    if [[ ${tarball} == "toolchain_iree_rv32"* ]]; then
+        echo "toolchain_iree_rv32.tar.gz"
+    elif [[ ${tarball} == "toolchain_kelvin"* ]]; then
+        echo "toolchain_kelvin.tar.gz"
+    elif [[ ${tarball} == "toolchain_cheriot"* ]]; then
+        echo "toolchain_cheriot.tar.gz"
+    elif [[ ${tarball} == "toolchain"* ]]; then
+        echo "toolchain.tar.gz"
+    else
+      die "Malformed toolchain tarball ${tarball}"
+    fi
+}
+
+function generate-tarball-name {
+    local toolchain=$1
+    check-toolchain "${toolchain}"
+
+    local datestamp=$(date +%Y-%m-%d)
+    echo "${toolchain}_${datestamp}.tar.gz"
 }
 
 function create-tarball {
@@ -120,32 +144,23 @@ function upload-tarball {
 
 function promote-tarball {
     local promote_tarball="$1"
-    local tarball_name=""
+    local tarball_name="$(get-promoted-tarball ${promote_tarball})"
+
     echo "Removing old latest toolchain..."
-    if [[ ${promote_tarball} == "toolchain_iree_rv32"* ]]; then
-        tarball_name="toolchain_iree_rv32"
-    elif [[ ${promote_tarball} == "toolchain_kelvin"* ]]; then
-        tarball_name="toolchain_kelvin"
-    elif [[ ${promote_tarball} == "toolchain"* ]]; then
-        tarball_name="toolchain"
-    fi
+    try gsutil rm "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}"
+    try gsutil rm "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.sha256sum"
 
-    try gsutil rm \
-        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.tar.gz"
-    try gsutil rm \
-        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.tar.gz.sha256sum"
-
-    echo "Promoting tarball ${promote_tarball} to ${tarball_name}.tar.gz"
+    echo "Promoting tarball ${promote_tarball} to ${tarball_name}"
     try gsutil cp \
         "${PUBLIC_ARTIFACTS_PATH}/toolchain_backups/${promote_tarball}" \
-        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.tar.gz"
+        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}"
     try gsutil cp \
         "${PUBLIC_ARTIFACTS_PATH}/toolchain_backups/${promote_tarball}.sha256sum" \
-        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.tar.gz.sha256sum"
+        "${PUBLIC_ARTIFACTS_PATH}/${tarball_name}.sha256sum"
 }
 
 function main {
-    local usage="Usage: manage-rust-toolchain.sh [-l|-c <toolchain> |-u <date> |-p <tarball>]"
+    local usage="Usage: manage-riscv-toolchain.sh [-l|-c <toolchain> |-u <date> |-p <tarball>]"
     local args=$(getopt -o h,l,c:,u:,p: --long help,list,create:,upload:,promote: \
                  -n manage-rust-toolchain.sh -- "$@")
     eval set -- "$args"

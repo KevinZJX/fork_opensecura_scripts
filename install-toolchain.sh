@@ -39,7 +39,7 @@ fi
 if [[ -z "$1" ]]; then
   cat << EOM
 Usage: install-toolchain.sh target
-Where target is gcc, llvm, or kelvin
+Where target is gcc, llvm, kelvin, or cheriot
 EOM
   exit 1
 fi
@@ -56,6 +56,9 @@ case "${TARGET}" in
     ;;
   kelvin)
     TOOLCHAIN_TARBALL="toolchain_kelvin.tar.gz"
+    ;;
+  cheriot)
+    TOOLCHAIN_TARBALL="toolchain_cheriot.tar.gz"
     ;;
 
   *)
