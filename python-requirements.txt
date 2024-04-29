@@ -20,7 +20,7 @@ hypothesis
 # Robot test framework for FPGA tests
 pyserial
 
-# camkes-deps
+# cmakes-deps
 
 # Flatbuffers for TBM trace data
 flatbuffers==23.5.26
@@ -42,7 +42,6 @@ robotframework==6.0.2
 scipy
 sel4-deps
 setuptools
-# TODO(lundong): not pin nightly after TOSA features are in release ver.
-tf-nightly==2.16.0.dev20240129
+tensorflow>=2.16.1
 wget
 yapf
