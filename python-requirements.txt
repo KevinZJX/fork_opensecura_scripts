@@ -20,7 +20,7 @@ hypothesis
 # Robot test framework for FPGA tests
 pyserial
 
-# cmakes-deps
+# camkes-deps
 
 # Flatbuffers for TBM trace data
 flatbuffers==23.5.26
