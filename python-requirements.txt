@@ -25,6 +25,7 @@ pyserial
 # Flatbuffers for TBM trace data
 flatbuffers==23.5.26
 
+filecheck
 hjson
 jsonschema
 lit
