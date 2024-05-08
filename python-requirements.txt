@@ -22,8 +22,9 @@ pyserial
 
 # camkes-deps
 
-# Flatbuffers for TBM trace data
-flatbuffers==23.5.26
+# Flatbuffers for TBM trace data. Relax the version range to resolve tf-nightly
+# depenedency.
+flatbuffers>=23.5.26
 
 filecheck
 hjson
@@ -43,6 +44,6 @@ robotframework==6.0.2
 scipy
 sel4-deps
 setuptools
-tf-nightly==2.16.0.dev20240207
+tf-nightly==2.17.0.dev20240507
 wget
 yapf
