@@ -96,6 +96,7 @@ APT_PACKAGES=(
     policykit-1
     screen
     wget
+    xmake
     xxd
     zlib1g
     zlib1g-dev
