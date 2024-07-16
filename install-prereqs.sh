@@ -93,7 +93,8 @@ APT_PACKAGES=(
     texlive-metapost
     u-boot-tools
     uml-utilities
-    policykit-1
+    polkitd
+    pkexec
     screen
     wget
     xmake
