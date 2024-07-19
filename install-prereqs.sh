@@ -79,8 +79,9 @@ APT_PACKAGES=(
     pv
     python-is-python3
     python3-protobuf
-    python3
-    python3-dev
+    # TODO(b/354016078)
+    python3.11
+    python3.11-dev
     python3-pip
     python3-venv
     rsync
@@ -138,7 +139,8 @@ function try_install_python_packages {
         # Setup python virtual environment.
         if [[ ! -f "${PYTHON_SHODAN_ENV}/bin/activate" ]]; then
             echo Creating virtual python environment ${PYTHON_SHODAN_ENV}
-            python3 -m venv --system-site-packages --upgrade-deps "${PYTHON_SHODAN_ENV}"
+            # TODO(b/354016078)
+            python3.11 -m venv --system-site-packages --upgrade-deps "${PYTHON_SHODAN_ENV}"
         fi
         local -a PIP_INSTALL_ARGS=()
         for REQ_FILE in ${PYTHON_REQUIREMENTS} ; do
