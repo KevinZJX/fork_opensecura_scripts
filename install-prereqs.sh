@@ -56,6 +56,7 @@ APT_PACKAGES=(
     libglib2.0-dev
     libglib2.0-dev-bin
     libgtk2.0-0
+    libmpfr-dev
     libpixman-1-dev
     libpython3-dev
     libpython3.11
