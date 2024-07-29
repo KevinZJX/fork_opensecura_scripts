@@ -59,7 +59,6 @@ APT_PACKAGES=(
     libmpfr-dev
     libpixman-1-dev
     libpython3-dev
-    libpython3.11
     librust-libudev-dev
     libsqlite3-dev
     libssl-dev
