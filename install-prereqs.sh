@@ -21,6 +21,7 @@ APT_PACKAGES=(
     asciidoctor
     bazel
     bazel-6.2.1
+    bazel-7.1.2
     bison
     build-essential
     ccache
