@@ -86,6 +86,7 @@ APT_PACKAGES=(
     python3-pip
     python3-venv
     rsync
+    rustc
     socat
     srecord
     texinfo
