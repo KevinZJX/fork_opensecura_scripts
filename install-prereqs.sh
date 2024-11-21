@@ -94,6 +94,7 @@ APT_PACKAGES=(
     texlive-fonts-recommended
     texlive-latex-extra
     texlive-metapost
+    tio
     u-boot-tools
     uml-utilities
     polkitd
