@@ -47,8 +47,6 @@ APT_PACKAGES=(
     llvm-16-tools
     gcc
     g++
-    gcc-11
-    g++-11
     libelf-dev
     libftdi1
     libftdi1-dev
