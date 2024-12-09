@@ -44,7 +44,6 @@ APT_PACKAGES=(
     libcunit1-dev
     libc6-dev
     libtool
-    llvm-16-tools
     gcc
     g++
     libelf-dev
