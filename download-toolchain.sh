@@ -40,10 +40,8 @@ TOOLCHAIN_TAG="2021.06.18"
 TOOLCHAIN_GCC_URL="https://github.com/riscv/riscv-gnu-toolchain"
 TOOLCHAINLLVM_BINUTILS_URL="git://sourceware.org/git/binutils-gdb.git"
 
-#TOOLCHAIN_CHERIOT_TAG=
-#TOOLCHAIN_CHERIOT_URL="https://github.com/CHERIoT-Platform/llvm-project"
-TOOLCHAIN_CHERIOT_URL="https://github.com/sleffler/llvm-project"
-TOOLCHAIN_CHERIOT_TAG="cheriot-merge-cleanup-1"
+TOOLCHAIN_CHERIOT_TAG=cheriot
+TOOLCHAIN_CHERIOT_URL="https://github.com/CHERIoT-Platform/llvm-project"
 TOOLCHAIN_CHERIOT_SRC="${TOOLCHAIN_SRC}/cheriot-llvm-project"
 
 if [[ ! "${TOOLCHAIN_TARGET}" == "GCC" ]] &&
