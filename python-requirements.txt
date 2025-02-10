@@ -44,6 +44,6 @@ robotframework==6.0.2
 scipy
 sel4-deps
 setuptools
-tf-nightly==2.19.0.dev20250209
+tensorflow==2.18
 wget
 yapf
