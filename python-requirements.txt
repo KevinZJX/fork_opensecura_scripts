@@ -27,6 +27,7 @@ pyserial
 flatbuffers>=23.5.26
 
 filecheck
+future>=1.0.0
 hjson
 jsonschema
 lit
