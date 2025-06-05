@@ -1,7 +1,3 @@
-# pin to v4.0.0 since newer pushes are broken
-# TODO(jtgans): Remove this pinning once upstream is unborked.
-fixtures==4.0.0
-
 # TODO(hcindyl): Use camkes-deps 0.7.4 directly instead of explicitly installing
 # the depedency packages.
 aenum
@@ -35,10 +31,8 @@ mako
 matplotlib
 netifaces
 pandas
-pexpect-serial
 psutil
 pyfzf
-pyserial
 pyyaml
 requests
 robotframework==6.0.2
