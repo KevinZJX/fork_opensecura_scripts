@@ -77,10 +77,11 @@ APT_PACKAGES=(
     protobuf-compiler
     pv
     python-is-python3
-    python3-protobuf
     python3
     python3-dev
     python3-pip
+    python3-protobuf
+    python3-setuptools
     python3-venv
     rsync
     rustc
