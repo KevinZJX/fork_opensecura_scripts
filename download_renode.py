@@ -102,7 +102,7 @@ def main():
 
     with urllib.request.urlopen(args.release_url + '?C=M;O=D') as website:
         html_list = website.read().decode("utf-8")
-    files = re.findall(r'href="(renode-.*git.*\.linux-portable\.tar\.gz)"',
+    files = re.findall(r'href="(renode-.*git.*\.linux-portable-dotnet\.tar\.gz)"',
                        html_list)
 
     release_found = False
@@ -112,12 +112,12 @@ def main():
             if args.release_name in file:
                 release_found = True
                 release_name = re.search(
-                    "(.+?).linux-portable.tar.gz", file).group(1)
+                    "(.+?).linux-portable-dotnet.tar.gz", file).group(1)
                 break
     else:
         # The latest nightly release is the symlink of the first entry.
         release_found = True
-        release_name = re.search("(.+?).linux-portable.tar.gz",
+        release_name = re.search("(.+?).linux-portable-dotnet.tar.gz",
                                  files[0]).group(1)
 
     if not release_found:
@@ -154,7 +154,7 @@ def main():
         sys.exit(0)
 
     tmp_dir = Path(out_dir) / "tmp"
-    artifact_name = release_name + ".linux-portable.tar.gz"
+    artifact_name = release_name + ".linux-portable-dotnet.tar.gz"
     tar_file = download_artifact(args.release_url, artifact_name, tmp_dir)
 
     # Extract the tarball
